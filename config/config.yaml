@@ -1,0 +1,28 @@
+# Multi-API Server Configuration
+
+server:
+  public_port: 8080
+  private_port: 8081
+  admin_port: 8082
+
+database:
+  host: localhost
+  port: 5432
+  database: multi_api_server
+  
+  # RLS対応：各APIサーバ用のデータベースユーザー設定
+  public_user: public_user
+  public_password: public_password
+  private_user: private_user
+  private_password: private_password
+  admin_user: admin_user
+  admin_password: admin_password
+  
+  # 接続プール設定
+  max_open_conns: 25
+  max_idle_conns: 5
+
+auth:
+  jwt_secret: your-jwt-secret-key-here
+  admin_api_key: your-admin-api-key-here
+  token_expiry: 3600  # 1 hour in seconds
